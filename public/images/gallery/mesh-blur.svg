@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="825" height="1100" viewBox="0 0 825 1100" fill="none" role="img"><rect width="825" height="1100" fill="#0D0D0D"/>
+    <defs>
+      <filter id="mb" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="78"/>
+      </filter>
+      <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#FF5A1F"/>
+        <stop offset="1" stop-color="#FF3158"/>
+      </linearGradient>
+    </defs>
+    <g filter="url(#mb)" opacity="0.92">
+      <circle cx="248" cy="300" r="230" fill="#FF5A1F"/>
+      <circle cx="596" cy="430" r="250" fill="#FF3158"/>
+      <circle cx="380" cy="740" r="270" fill="#FFB03A"/>
+      <circle cx="660" cy="880" r="180" fill="#7A2BFF"/>
+    </g>
+    <rect x="56" y="56" width="713" height="988" stroke="#FFFFFF" stroke-opacity="0.22"/>
+    <g font-family="Archivo, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="900" fill="#FFFFFF" letter-spacing="-4">
+      <text x="88" y="960" font-size="80">COLOUR</text>
+      <text x="88" y="1032" font-size="80">TEMPO</text>
+    </g>
+    <g font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-weight="500" fill="#FFFFFF" font-size="17" letter-spacing="5">
+      <text x="88" y="108">09 — MESH</text>
+    </g></svg>

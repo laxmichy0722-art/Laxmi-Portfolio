@@ -1,0 +1,12 @@
+
+> bishal-portfolio@1.0.0 start
+> next start
+
+▲ Next.js 16.4.0
+- Local:         http://localhost:3000
+- Network:       http://192.168.1.74:3000
+✓ Ready in 1422ms
+⚠ Warning: Next.js ignored package-lock.json in C:\Users\BISHAL because it would include your home directory (C:\Users\BISHAL).
+ To use this directory, set `outputFileTracingRoot` in your Next.js config.
+
+✓ Running next.config.ts took 550ms

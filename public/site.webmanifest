@@ -1,0 +1,20 @@
+{
+  "name": "Laxmi Chaudhary — Graphic Designer & Web Designer",
+  "short_name": "Laxmi Chaudhary",
+  "description": "Designing Ideas. Building Experiences. Graphic design, brand identity, UI/UX and modern responsive websites by Laxmi Chaudhary, based in Imadol, Lalitpur, Nepal.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#080808",
+  "theme_color": "#080808",
+  "lang": "en",
+  "categories": ["design", "portfolio", "business"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
