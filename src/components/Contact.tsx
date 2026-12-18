@@ -1,24 +1,17 @@
-"use client";
+﻿"use client";
 
 import { useState, type FormEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  ArrowRight,
-  Mail,
-  Phone,
-  MapPin,
-  CheckCircle2,
-  Send,
-} from "lucide-react";
+import { ArrowRight, Mail, Phone, MapPin, CheckCircle2, Send } from "lucide-react";
 import { FaGithub, FaLinkedin, FaInstagram, FaBehance } from "react-icons/fa";
 import SectionHeading from "./SectionHeading";
 
 type FormValues = {
   name: string;
   email: string;
-  projectType: string;
-  budget: string;
+  subject: string;
   message: string;
+  company: string; // honeypot
 };
 
 type Errors = Partial<Record<keyof FormValues, string>>;
@@ -26,22 +19,10 @@ type Errors = Partial<Record<keyof FormValues, string>>;
 const INITIAL: FormValues = {
   name: "",
   email: "",
-  projectType: "",
-  budget: "",
+  subject: "",
   message: "",
+  company: "",
 };
-
-const PROJECT_TYPES = [
-  "Branding",
-  "Graphic Design",
-  "UI/UX Design",
-  "Website",
-  "Full-Stack Development",
-  "E-Commerce",
-  "Other",
-];
-
-const BUDGETS = ["Under $500", "$500–$1,000", "$1,000–$2,500", "$2,500+"];
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -51,10 +32,10 @@ function validate(values: FormValues): Errors {
   else if (values.name.trim().length < 2) errors.name = "Name is too short.";
   if (!values.email.trim()) errors.email = "Please enter your email.";
   else if (!EMAIL_RE.test(values.email)) errors.email = "Enter a valid email address.";
-  if (!values.projectType) errors.projectType = "Select a project type.";
-  if (!values.budget) errors.budget = "Select a budget range.";
-  if (!values.message.trim()) errors.message = "Please tell me about your project.";
-  else if (values.message.trim().length < 12) errors.message = "Message is too short.";
+  if (!values.subject.trim()) errors.subject = "Please enter a subject.";
+  else if (values.subject.trim().length < 3) errors.subject = "Subject is too short.";
+  if (!values.message.trim()) errors.message = "Please enter your message.";
+  else if (values.message.trim().length < 12) errors.message = "Message is too short (at least 12 characters).";
   return errors;
 }
 
@@ -75,12 +56,16 @@ export default function Contact() {
   const [values, setValues] = useState<FormValues>(INITIAL);
   const [errors, setErrors] = useState<Errors>({});
   const [touched, setTouched] = useState<Partial<Record<keyof FormValues, boolean>>>({});
-  const [status, setStatus] = useState<"idle" | "sending" | "success">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [serverError, setServerError] = useState("");
 
   const setField = (field: keyof FormValues, value: string) => {
-    setValues((v) => ({ ...v, [field]: value }));
-    if (touched[field]) {
-      setErrors(validate({ ...values, [field]: value }));
+    const next = { ...values, [field]: value };
+    setValues(next);
+    if (touched[field]) setErrors(validate(next));
+    if (status === "error") {
+      setStatus("idle");
+      setServerError("");
     }
   };
 
@@ -89,23 +74,48 @@ export default function Contact() {
     setErrors(validate(values));
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const found = validate(values);
     setErrors(found);
-    setTouched({ name: true, email: true, projectType: true, budget: true, message: true });
+    setTouched({ name: true, email: true, subject: true, message: true });
     if (Object.keys(found).length > 0) return;
 
     setStatus("sending");
-    window.setTimeout(() => {
+    setServerError("");
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: values.name,
+          email: values.email,
+          subject: values.subject,
+          message: values.message,
+          company: values.company,
+        }),
+      });
+
+      const data = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+
+      if (!res.ok || !data?.ok) {
+        setStatus("error");
+        setServerError(data?.error || "Something went wrong. Please try again or email me directly.");
+        return;
+      }
+
       setStatus("success");
       setValues(INITIAL);
       setTouched({});
-    }, 900);
+    } catch {
+      setStatus("error");
+      setServerError("Network error. Please check your connection and try again.");
+    }
   };
 
   const fieldClass = (field: keyof FormValues) =>
-    `w-full rounded-xl border bg-[rgba(255,255,255,0.03)] px-4 py-3.5 text-[15px] text-white placeholder:text-[#5f6165] outline-none transition-all duration-300 focus:border-accent focus:bg-[rgba(255,101,0,0.05)] ${
+    `w-full rounded-xl border bg-[rgba(255,255,255,0.03)] px-4 py-3.5 text-[15px] text-white placeholder:text-[#7e86a8] outline-none transition-all duration-300 focus:border-accent focus:bg-[rgba(167,139,250,0.05)] ${
       errors[field] && touched[field] ? "border-[#e5484d]" : "border-[rgba(255,255,255,0.12)]"
     }`;
 
@@ -153,7 +163,7 @@ export default function Contact() {
                 const Icon = detail.icon;
                 const content = (
                   <>
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[rgba(255,101,0,0.3)] bg-[rgba(255,101,0,0.08)] text-accent">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[rgba(167,139,250,0.3)] bg-[rgba(167,139,250,0.08)] text-accent">
                       <Icon size={18} />
                     </span>
                     <span className="flex flex-col">
@@ -197,7 +207,7 @@ export default function Contact() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.label}
-                    className="flex h-11 w-11 items-center justify-center rounded-xl border border-[rgba(255,255,255,0.12)] bg-[rgba(255,255,255,0.04)] text-[#A0A0A0] transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:text-accent hover:shadow-[0_0_20px_rgba(255,101,0,0.3)]"
+                    className="flex h-11 w-11 items-center justify-center rounded-xl border border-[rgba(255,255,255,0.12)] bg-[rgba(255,255,255,0.04)] text-[#A0A0A0] transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:text-accent hover:shadow-[0_0_20px_rgba(167,139,250,0.3)]"
                   >
                     <Icon size={18} />
                   </a>
@@ -228,23 +238,17 @@ export default function Contact() {
                     initial={{ scale: 0, rotate: -30 }}
                     animate={{ scale: 1, rotate: 0 }}
                     transition={{ type: "spring", stiffness: 220, damping: 14, delay: 0.1 }}
-                    className="flex h-20 w-20 items-center justify-center rounded-full border border-[rgba(255,101,0,0.5)] bg-[rgba(255,101,0,0.12)] text-accent shadow-[0_0_40px_rgba(255,101,0,0.35)]"
+                    className="flex h-20 w-20 items-center justify-center rounded-full border border-[rgba(167,139,250,0.5)] bg-[rgba(167,139,250,0.12)] text-accent shadow-[0_0_40px_rgba(167,139,250,0.35)]"
                   >
                     <CheckCircle2 size={38} strokeWidth={1.6} />
                   </motion.span>
-                  <h3 className="mt-6 text-[24px] font-extrabold text-white">
-                    Project inquiry sent!
-                  </h3>
+                  <h3 className="mt-6 text-[24px] font-extrabold text-white">Message sent!</h3>
                   <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-muted">
-                    Thank you — your message is on its way. I&apos;ll get back to you within 24
-                    hours.
+                    Thank you — your message has been delivered. I&apos;ll get back to you as soon as
+                    possible.
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => setStatus("idle")}
-                    className="btn btn-ghost mt-7 !py-3"
-                  >
-                    Send another inquiry
+                  <button type="button" onClick={() => setStatus("idle")} className="btn btn-ghost mt-7 !py-3">
+                    Send another message
                   </button>
                 </motion.div>
               ) : (
@@ -257,6 +261,19 @@ export default function Contact() {
                   noValidate
                   className="flex flex-col gap-5"
                 >
+                  <div className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+                    <label htmlFor="company">Company</label>
+                    <input
+                      id="company"
+                      name="company"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={values.company}
+                      onChange={(e) => setField("company", e.target.value)}
+                    />
+                  </div>
+
                   <div>
                     <label htmlFor="name" className="mb-2 block text-[13px] font-semibold text-white">
                       Name
@@ -267,10 +284,12 @@ export default function Contact() {
                       type="text"
                       autoComplete="name"
                       placeholder="Your full name"
+                      required
                       className={fieldClass("name")}
                       value={values.name}
                       onChange={(e) => setField("name", e.target.value)}
                       onBlur={() => handleBlur("name")}
+                      aria-invalid={!!(errors.name && touched.name)}
                     />
                     {errorText("name")}
                   </div>
@@ -284,66 +303,34 @@ export default function Contact() {
                       name="email"
                       type="email"
                       autoComplete="email"
-                      placeholder="you@company.com"
+                      placeholder="you@example.com"
+                      required
                       className={fieldClass("email")}
                       value={values.email}
                       onChange={(e) => setField("email", e.target.value)}
                       onBlur={() => handleBlur("email")}
+                      aria-invalid={!!(errors.email && touched.email)}
                     />
                     {errorText("email")}
                   </div>
 
-                  <div className="grid gap-5 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="projectType"
-                        className="mb-2 block text-[13px] font-semibold text-white"
-                      >
-                        Project Type
-                      </label>
-                      <select
-                        id="projectType"
-                        name="projectType"
-                        className={`${fieldClass("projectType")}`}
-                        value={values.projectType}
-                        onChange={(e) => setField("projectType", e.target.value)}
-                        onBlur={() => handleBlur("projectType")}
-                      >
-                        <option value="" className="bg-card">
-                          Select type
-                        </option>
-                        {PROJECT_TYPES.map((type) => (
-                          <option key={type} value={type} className="bg-card">
-                            {type}
-                          </option>
-                        ))}
-                      </select>
-                      {errorText("projectType")}
-                    </div>
-
-                    <div>
-                      <label htmlFor="budget" className="mb-2 block text-[13px] font-semibold text-white">
-                        Budget
-                      </label>
-                      <select
-                        id="budget"
-                        name="budget"
-                        className={`${fieldClass("budget")}`}
-                        value={values.budget}
-                        onChange={(e) => setField("budget", e.target.value)}
-                        onBlur={() => handleBlur("budget")}
-                      >
-                        <option value="" className="bg-card">
-                          Select budget
-                        </option>
-                        {BUDGETS.map((b) => (
-                          <option key={b} value={b} className="bg-card">
-                            {b}
-                          </option>
-                        ))}
-                      </select>
-                      {errorText("budget")}
-                    </div>
+                  <div>
+                    <label htmlFor="subject" className="mb-2 block text-[13px] font-semibold text-white">
+                      Subject
+                    </label>
+                    <input
+                      id="subject"
+                      name="subject"
+                      type="text"
+                      placeholder="How can I help you?"
+                      required
+                      className={fieldClass("subject")}
+                      value={values.subject}
+                      onChange={(e) => setField("subject", e.target.value)}
+                      onBlur={() => handleBlur("subject")}
+                      aria-invalid={!!(errors.subject && touched.subject)}
+                    />
+                    {errorText("subject")}
                   </div>
 
                   <div>
@@ -355,13 +342,21 @@ export default function Contact() {
                       name="message"
                       rows={5}
                       placeholder="Tell me about your project, timeline and goals..."
+                      required
                       className={`${fieldClass("message")} resize-none`}
                       value={values.message}
                       onChange={(e) => setField("message", e.target.value)}
                       onBlur={() => handleBlur("message")}
+                      aria-invalid={!!(errors.message && touched.message)}
                     />
                     {errorText("message")}
                   </div>
+
+                  {status === "error" && serverError ? (
+                    <p className="rounded-xl border border-[#e5484d]/40 bg-[#e5484d]/10 px-4 py-3 text-[13px] font-medium text-[#ff8f93]" role="alert">
+                      {serverError}
+                    </p>
+                  ) : null}
 
                   <button
                     type="submit"
@@ -372,7 +367,7 @@ export default function Contact() {
                       "Sending..."
                     ) : (
                       <>
-                        Send Project Inquiry <Send size={17} />
+                        Send Message <Send size={17} />
                       </>
                     )}
                   </button>

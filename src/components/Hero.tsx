@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Eye } from "lucide-react";
+import { ArrowRight, Eye, Sparkles } from "lucide-react";
 import { SiFigma, SiJavascript, SiReact, SiNodedotjs } from "react-icons/si";
 import { FaHtml5, FaCss3Alt } from "react-icons/fa";
 import { HiOutlineSquare3Stack3D } from "react-icons/hi2";
@@ -28,10 +29,10 @@ function AdobeMark({ label }: { label: "Ps" | "Ai" }) {
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
-  show: (i: number) => ({
+  show: (index: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.75, delay: 0.12 * i, ease: [0.22, 1, 0.36, 1] as const },
+    transition: { duration: 0.75, delay: 0.12 * index, ease: [0.22, 1, 0.36, 1] as const },
   }),
 };
 
@@ -68,11 +69,14 @@ const PARTICLES = [
 export default function Hero() {
   return (
     <section id="home" className="relative overflow-hidden">
+      <div className="pointer-events-none absolute -left-40 top-24 h-[420px] w-[420px] rounded-full bg-accent-3/20 blur-[120px]" aria-hidden />
+      <div className="pointer-events-none absolute -right-32 top-56 h-[360px] w-[360px] rounded-full bg-accent-2/10 blur-[120px]" aria-hidden />
+
       <div className="section-shell flex min-h-screen flex-col justify-center pt-32 pb-24">
         <div className="grid items-center gap-16 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
           <div className="relative z-10">
             <motion.div variants={fadeUp} initial="hidden" animate="show" custom={0}>
-              <span className="inline-flex items-center gap-3 rounded-full border border-[rgba(255,255,255,0.12)] bg-[rgba(255,255,255,0.04)] px-5 py-2 text-[11px] font-semibold tracking-[0.24em] text-[#A0A0A0] backdrop-blur-md">
+              <span className="inline-flex items-center gap-3 rounded-full border border-[rgba(167,139,250,0.28)] bg-[rgba(17,24,52,0.7)] px-5 py-2 text-[11px] font-semibold tracking-[0.24em] text-[#c4b5fd] backdrop-blur-md">
                 <span
                   className="h-2 w-2 rounded-full bg-accent"
                   style={{ animation: "pulse-dot 2s ease-out infinite" }}
@@ -89,7 +93,7 @@ export default function Hero() {
               custom={1}
               className="mt-8 font-serif text-[17px] italic tracking-[0.14em] text-white/85"
             >
-              HELLO, I&apos;M <span className="text-accent not-italic font-sans font-bold">LAXMI.</span>
+              HELLO, I&apos;M <span className="gradient-text not-italic font-sans font-bold">LAXMI.</span>
             </motion.p>
 
             <motion.h1
@@ -97,11 +101,11 @@ export default function Hero() {
               initial="hidden"
               animate="show"
               custom={2}
-              className="mt-4 text-[clamp(2.6rem,6.2vw,5.1rem)] font-extrabold leading-[1.04] tracking-[-0.025em] text-white"
+              className="mt-4 text-[clamp(2.6rem,6.2vw,5.1rem)] font-extrabold leading-[1.04] tracking-[-0.03em] text-white"
             >
               Designing Brands.
               <br />
-              <span className="text-accent">Building Digital</span>
+              <span className="gradient-text">Building Digital</span>
               <br />
               Experiences.
             </motion.h1>
@@ -111,9 +115,10 @@ export default function Hero() {
               initial="hidden"
               animate="show"
               custom={3}
-              className="mt-7 text-[17px] font-semibold text-white"
+              className="mt-7 flex flex-wrap items-center gap-3 text-[17px] font-semibold text-white"
             >
               Graphic Designer &amp; Full-Stack Developer
+              <Sparkles size={17} className="text-accent-2" aria-hidden />
             </motion.p>
 
             <motion.p
@@ -123,9 +128,8 @@ export default function Hero() {
               custom={4}
               className="mt-4 max-w-xl text-[15.5px] leading-[1.85] text-muted"
             >
-              I&apos;m a professional graphic designer, UI/UX designer, and full-stack developer who
-              transforms ideas into powerful brands, intuitive digital experiences, and scalable web
-              applications.
+              I transform ideas into powerful brands, intuitive digital experiences, and scalable web
+              applications — from the first sketch to the final deploy.
             </motion.p>
 
             <motion.div
@@ -135,12 +139,15 @@ export default function Hero() {
               custom={5}
               className="mt-9 flex flex-wrap gap-4"
             >
-              <a href="/contact" className="btn btn-primary">
+              <Link href="/contact" className="btn btn-primary">
                 Hire Me <ArrowRight size={17} />
-              </a>
-              <a href="/portfolio" className="btn btn-ghost">
+              </Link>
+              <Link href="/portfolio" className="btn btn-ghost">
                 <Eye size={17} /> View Portfolio
-              </a>
+              </Link>
+              <Link href="/gallery" className="btn btn-ghost">
+                <Sparkles size={17} /> Graphic Gallery
+              </Link>
             </motion.div>
           </div>
 
@@ -152,84 +159,95 @@ export default function Hero() {
           >
             <div className="relative aspect-square">
               <div
-                className="absolute inset-[6%] rounded-full"
+                className="absolute inset-[5%] rounded-full"
                 style={{
                   background:
-                    "radial-gradient(circle, rgba(255,101,0,0.30) 0%, rgba(255,101,0,0.08) 45%, transparent 70%)",
-                  filter: "blur(14px)",
+                    "radial-gradient(circle, rgba(124,58,237,0.36) 0%, rgba(249,115,22,0.12) 46%, transparent 72%)",
+                  filter: "blur(16px)",
                 }}
                 aria-hidden
               />
 
               <div
-                className="absolute inset-0 rounded-full border border-dashed border-[rgba(255,255,255,0.13)]"
+                className="absolute inset-0 rounded-full border border-dashed border-[rgba(167,139,250,0.22)]"
                 style={{ animation: "orbit-spin 46s linear infinite" }}
                 aria-hidden
               >
-                <span className="absolute left-1/2 top-[-5px] h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-accent shadow-[0_0_12px_#FF6500]" />
-                <span className="absolute bottom-[18%] left-[-4px] h-2 w-2 rounded-full bg-accent-2 shadow-[0_0_10px_#FF8C42]" />
+                <span className="absolute left-1/2 top-[-5px] h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-accent shadow-[0_0_12px_#a78bfa]" />
+                <span className="absolute bottom-[18%] left-[-4px] h-2 w-2 rounded-full bg-accent-2 shadow-[0_0_10px_#fb923c]" />
               </div>
 
               <div
-                className="absolute inset-[7%] rounded-full border border-[rgba(255,101,0,0.28)]"
+                className="absolute inset-[7%] rounded-full border border-[rgba(167,139,250,0.28)]"
                 style={{ animation: "orbit-spin 34s linear infinite reverse" }}
                 aria-hidden
               >
-                <span className="absolute right-[10%] top-[6%] h-3 w-3 rounded-full border-2 border-accent bg-ink" />
+                <span className="absolute right-[10%] top-[6%] h-3 w-3 rounded-full border-2 border-accent-2 bg-ink" />
               </div>
 
-              <div
-                className="absolute inset-[13%] rounded-full border border-[rgba(255,255,255,0.07)]"
-                aria-hidden
-              />
+              <div className="absolute inset-[13%] rounded-full border border-[rgba(167,139,250,0.12)]" aria-hidden />
 
-              {PARTICLES.map((p, i) => (
+              {PARTICLES.map((particle, index) => (
                 <span
-                  key={i}
+                  key={index}
                   className="absolute rounded-full bg-accent"
                   style={{
-                    top: p.top,
-                    left: p.left,
-                    width: p.size,
-                    height: p.size,
-                    animation: `twinkle 3.4s ease-in-out ${p.delay} infinite`,
+                    top: particle.top,
+                    left: particle.left,
+                    width: particle.size,
+                    height: particle.size,
+                    animation: `twinkle 3.4s ease-in-out ${particle.delay} infinite`,
                   }}
                   aria-hidden
                 />
               ))}
 
-              <div className="absolute inset-[17%] overflow-hidden rounded-full border-[3px] border-accent shadow-[0_0_50px_rgba(255,101,0,0.35),0_0_110px_rgba(255,101,0,0.18)]">
-                <Image
-                  src="/profile.jpg"
-                  alt="Portrait of Laxmi, graphic designer and full-stack developer"
-                  fill
-                  sizes="(max-width: 1024px) 70vw, 380px"
-                  priority
-                  className="object-cover"
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[rgba(5,6,7,0.45)] via-transparent to-transparent" />
+              <div className="absolute inset-[16%] rounded-full bg-gradient-to-br from-accent via-accent-3 to-accent-2 p-[3px] shadow-[0_0_60px_rgba(124,58,237,0.34),0_0_120px_rgba(249,115,22,0.14)]">
+                <div className="relative h-full w-full overflow-hidden rounded-full border-4 border-ink">
+                  <Image
+                    src="/profile.jpg"
+                    alt="Portrait of LAXMI, graphic designer and full-stack developer"
+                    fill
+                    sizes="(max-width: 1024px) 70vw, 380px"
+                    priority
+                    className="object-cover object-center"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[rgba(7,11,30,0.42)] via-transparent to-transparent" />
+                </div>
               </div>
 
-              {BADGES.map((b) => (
+              <div className="glass absolute bottom-[9%] left-1/2 z-10 flex -translate-x-1/2 items-center gap-3 rounded-2xl px-5 py-3 shadow-[0_16px_40px_rgba(0,0,0,0.5)] sm:bottom-[6%]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-accent-3 to-accent-2 text-white">
+                  <Sparkles size={17} />
+                </span>
+                <span className="flex flex-col leading-tight">
+                  <span className="text-[13px] font-bold text-white">Laxmi Chaudhary</span>
+                  <span className="text-[10.5px] font-semibold tracking-[0.18em] text-[#c4b5fd] uppercase">
+                    Design + Code
+                  </span>
+                </span>
+              </div>
+
+              {BADGES.map((badge) => (
                 <div
-                  key={b.label}
-                  className={`glass absolute z-10 hidden items-center gap-2 rounded-full px-3.5 py-2 text-[12px] font-semibold text-white shadow-[0_8px_24px_rgba(0,0,0,0.55)] sm:flex ${b.pos}`}
-                  style={{ animation: `floaty 5.5s ease-in-out ${b.delay} infinite` }}
+                  key={badge.label}
+                  className={`glass absolute z-10 hidden items-center gap-2 rounded-full px-3.5 py-2 text-[12px] font-semibold text-white shadow-[0_8px_24px_rgba(0,0,0,0.55)] sm:flex ${badge.pos}`}
+                  style={{ animation: `floaty 5.5s ease-in-out ${badge.delay} infinite` }}
                 >
-                  <span className="text-accent">{b.icon}</span>
-                  {b.label}
+                  <span className="text-accent-2">{badge.icon}</span>
+                  {badge.label}
                 </div>
               ))}
             </div>
 
             <div className="mt-6 flex flex-wrap justify-center gap-2.5 sm:hidden">
-              {BADGES.map((b) => (
+              {BADGES.map((badge) => (
                 <span
-                  key={b.label}
+                  key={badge.label}
                   className="glass inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-semibold text-white"
                 >
-                  <span className="text-accent">{b.icon}</span>
-                  {b.label}
+                  <span className="text-accent-2">{badge.icon}</span>
+                  {badge.label}
                 </span>
               ))}
             </div>
@@ -242,7 +260,7 @@ export default function Hero() {
       </div>
 
       <div className="pointer-events-none absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 lg:flex">
-        <span className="text-[10px] font-semibold tracking-[0.3em] text-[#5f6165]">SCROLL</span>
+        <span className="text-[10px] font-semibold tracking-[0.3em] text-[#8b92b2]">SCROLL</span>
         <span className="h-10 w-px bg-gradient-to-b from-accent to-transparent" />
       </div>
     </section>

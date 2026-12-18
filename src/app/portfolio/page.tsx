@@ -4,7 +4,7 @@ import Portfolio from "@/components/Portfolio";
 export const metadata: Metadata = {
   title: "Portfolio",
   description:
-    "Selected work by Laxmi Chaudhary — brand identity, graphic design, UI/UX and web design projects.",
+    "Selected work by LAXMI — brand identity, graphic design, UI/UX and web design projects.",
 };
 
 export default function PortfolioPage() {

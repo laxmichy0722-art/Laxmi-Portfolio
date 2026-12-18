@@ -4,7 +4,7 @@ import Contact from "@/components/Contact";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with Laxmi Chaudhary for branding, graphic design, UI/UX or web development projects.",
+    "Get in touch with LAXMI for branding, graphic design, UI/UX or web development projects.",
 };
 
 export default function ContactPage() {

@@ -3,6 +3,7 @@ import { Inter, Playfair_Display, Caveat } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { siteUrl } from "@/lib/site";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -24,14 +25,15 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://example.com"),
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "Laxmi Chaudhary | Graphic Designer & Full-Stack Developer",
-    template: "%s | Laxmi Chaudhary",
+    default: "LAXMI | Graphic Designer & Full-Stack Developer",
+    template: "%s | LAXMI",
   },
   description:
-    "Portfolio of Laxmi Chaudhary — professional graphic designer, UI/UX designer and full-stack developer from Imadol, Lalitpur, Nepal. Designing brands and building digital experiences.",
+    "Portfolio of LAXMI — professional graphic designer, UI/UX designer and full-stack developer from Imadol, Lalitpur, Nepal. Designing brands and building digital experiences.",
   keywords: [
+    "LAXMI",
     "Laxmi Chaudhary",
     "graphic designer",
     "UI/UX designer",
@@ -40,18 +42,19 @@ export const metadata: Metadata = {
     "Lalitpur",
     "Nepal",
     "branding",
+    "web design",
     "web development",
     "React",
     "Next.js",
   ],
-  authors: [{ name: "Laxmi Chaudhary" }],
-  creator: "Laxmi Chaudhary",
+  authors: [{ name: "LAXMI" }],
+  creator: "LAXMI",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://example.com",
-    siteName: "Laxmi Chaudhary — Designer & Developer",
-    title: "Laxmi Chaudhary | Graphic Designer & Full-Stack Developer",
+    url: `${siteUrl}/`,
+    siteName: "LAXMI — Designer & Developer",
+    title: "LAXMI | Graphic Designer & Full-Stack Developer",
     description:
       "Designing brands. Building digital experiences. Professional graphic design, UI/UX design and full-stack development.",
     images: [
@@ -59,15 +62,14 @@ export const metadata: Metadata = {
         url: "/og-image.svg",
         width: 1200,
         height: 630,
-        alt: "Laxmi Chaudhary — Designer & Developer",
+        alt: "LAXMI — Designer & Developer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Laxmi Chaudhary | Graphic Designer & Full-Stack Developer",
-    description:
-      "Designing brands. Building digital experiences.",
+    title: "LAXMI | Graphic Designer & Full-Stack Developer",
+    description: "Designing brands. Building digital experiences.",
     images: ["/og-image.svg"],
   },
   robots: {
@@ -75,13 +77,13 @@ export const metadata: Metadata = {
     follow: true,
   },
   icons: {
-    icon: "/logo.png",
+    icon: [{ url: "/favicon.svg" }, { url: "/logo.png" }],
     apple: "/logo.png",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050607",
+  themeColor: "#070b1e",
   width: "device-width",
   initialScale: 1,
 };
@@ -94,8 +96,13 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${playfair.variable} ${caveat.variable}`}>
       <body className="antialiased">
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
         <Navbar />
-        <main className="relative z-10">{children}</main>
+        <main id="main-content" className="relative z-10">
+          {children}
+        </main>
         <Footer />
       </body>
     </html>
